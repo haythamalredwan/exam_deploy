@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login & Registration</title>
+</head>
+<body>
+    <h1>Login Registrations</h1>
+
+    {% if errors %}
+        <ul style="color:red;">
+            {% for field, error in errors.items %}
+                <li>{{ field }}: {{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    {% if login_error %}
+        <p style="color:red;">{{ login_error }}</p>
+    {% endif %}
+
+    <h2>Register</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label>First Name:</label>
+        <input type="text" name="first_name"><br>
+
+        <label>Last Name:</label>
+        <input type="text" name="last_name"><br>
+
+        <label>Email:</label>
+        <input type="email" name="email"><br>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob"><br>
+
+        <label>Password:</label>
+        <input type="password" name="password"><br>
+
+        <label>Confirm Password:</label>
+        <input type="password" name="confirm_password"><br>
+
+        <label>Avatar:</label>
+        <input type="file" name="avatar"><br><br>
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <h2>Login</h2>
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        <label>Email:</label>
+        <input type="email" name="email"><br>
+        <label>Password:</label>
+        <input type="password" name="password"><br><br>
+        <button type="submit">Sign In</button>
+    </form>
+</body>
+</html>

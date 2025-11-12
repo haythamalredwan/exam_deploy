@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Game Info</title>
+</head>
+<body>
+    <h1>Game Info</h1>
+    <p>Welcome {{ user.first_name }} | <a href="{% url 'logout' %}">Logout</a></p>
+
+    <p><strong>Game Name:</strong> {{ game.game_name }}</p>
+    <p><strong>Genre:</strong> {{ game.genre }}</p>
+    <p><strong>Release Date:</strong> {{ game.release_date|date:"d M Y" }}</p>
+    <p><strong>Description:</strong> {{ game.description }}</p>
+    <p><strong>Created By:</strong> {{ game.created_by.first_name }}</p>
+
+    {% if user.id == game.created_by.id %}
+        <a href="{% url 'edit_game' game.id %}">Edit</a> | 
+        <a href="{% url 'delete_game' game.id %}">Delete</a>
+    {% endif %}
+
+    <h2>Rate this Game</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Rate (1-5):</label>
+        <input type="number" name="rate" min="1" max="5">
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color:red;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <h3>Players and Ratings</h3>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Player Name</th>
+            <th>Rate</th>
+        </tr>
+        {% for p in players %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ p.user.first_name }}</td>
+            <td>{{ p.rate }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p><strong>Average Rating:</strong> {{ avg_rate|default:"No ratings yet" }}</p>
+</body>
+</html>

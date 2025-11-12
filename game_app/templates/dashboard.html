@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>User Dashboard</h1>
+    <p>Welcome {{ user.first_name }} {{ user.last_name }} | <a href="{% url 'logout' %}">Logout</a></p>
+
+    <form method="GET">
+        <input type="text" name="query" placeholder="Search games..." value="{{ request.GET.query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <h3>Create a Game</h3>
+    <p><a href="{% url 'create_game' %}">Add New Game</a></p>
+
+    <table border="1">
+        <tr>
+            <th>Game Name</th>
+            <th>Genre</th>
+            <th>Release Date</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+        {% for g in games %}
+        <tr>
+            <td><a href="{% url 'game_detail' g.id %}">{{ g.game_name }}</a></td>
+            <td>{{ g.genre }}</td>
+            <td>{{ g.release_date|date:"d M Y" }}</td>
+            <td>{{ g.description|truncatechars:50 }}</td>
+            <td>
+                {% if g.created_by.id == user.id %}
+                    <a href="{% url 'edit_game' g.id %}">Edit</a> | 
+                    <a href="{% url 'delete_game' g.id %}">Delete</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

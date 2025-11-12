@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ action }} Game</title>
+</head>
+<body>
+    <h1>{{ action }} Game</h1>
+    <p>Welcome {{ user.first_name }} | <a href="{% url 'logout' %}">Logout</a></p>
+
+    {% if errors %}
+        <ul style="color:red;">
+            {% for field, error in errors.items %}
+                <li>{{ field }}: {{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>Game Name:</label>
+        <input type="text" name="game_name" value="{{ game.game_name|default:'' }}"><br>
+
+        <label>Genre:</label>
+        <input type="text" name="genre" value="{{ game.genre|default:'' }}"><br>
+
+        <label>Release Date:</label>
+        <input type="date" name="release_date" value="{{ game.release_date|date:'Y-m-d' }}"><br>
+
+        <label>Description:</label><br>
+        <textarea name="description" rows="4" cols="50">{{ game.description|default:'' }}</textarea><br><br>
+
+        <button type="submit">{{ action }}</button>
+        <a href="{% url 'dashboard' %}">Cancel</a>
+    </form>
+</body>
+</html>
